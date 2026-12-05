@@ -105,10 +105,10 @@ Each target is sized for roughly 1–3 hours. Tick them off as you go.
 ### Week 1 — Foundation & Catalog
 
 **Day 1: Project setup**
-- [ ] T1. Create Next.js app with TypeScript, ESLint, App Router
-- [ ] T2. Add Prettier + import sorting, commit initial setup
-- [ ] T3. Set up Tailwind (or wire in your component library)
-- [ ] T4. Create GitHub repo, push, connect to Vercel, confirm first deploy
+- [x] T1. Create Next.js app with TypeScript, ESLint, App Router
+- [x] T2. Add Prettier + import sorting, commit initial setup
+- [x] T3. Set up Tailwind (or wire in your component library)
+- [x] T4. Create GitHub repo, push, connect to Vercel, confirm first deploy (https://storefront-two-brown-86.vercel.app/)
 
 **Day 2: Database**
 - [ ] T5. Create a Neon project with `main` (production) and `dev` (local) branches; add `DATABASE_URL` to local `.env` (dev) and on Vercel (main); commit `.env.example`
@@ -229,7 +229,7 @@ Answer these in the README — they double as interview talking points:
 
 | Week | Targets | Done |
 |---|---|---|
-| Week 1 — Foundation & Catalog | T1–T22 | 0 / 22 |
+| Week 1 — Foundation & Catalog | T1–T22 | 4 / 22 |
 | Week 2 — Interactivity & Commerce | T23–T42 | 0 / 20 |
 | Week 3 — Quality & Polish | T43–T64 | 0 / 22 |
-| **Total** | | **0 / 64** |
+| **Total** | | **4 / 64** |
