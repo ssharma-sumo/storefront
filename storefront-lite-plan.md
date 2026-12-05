@@ -33,7 +33,7 @@ A small, fast, well-architected storefront built to showcase rendering strategie
 
 - Next.js (latest, App Router) + TypeScript
 - Tailwind CSS or own MUI-based component library
-- Postgres (Docker locally, Neon / Supabase in production) + Drizzle ORM
+- Postgres on Neon (separate branches for local dev and production) + Drizzle ORM
 - Stripe (test mode)
 - Vercel hosting + Vercel Analytics (real Web Vitals)
 - Jest + React Testing Library, Playwright (e2e)
@@ -41,46 +41,36 @@ A small, fast, well-architected storefront built to showcase rendering strategie
 
 ---
 
-## Local Database (Docker)
+## Database (Neon)
 
-Docker is used only for the local Postgres database. The Next.js app runs directly on your machine with Node.
+Neon is used for both local development and production. No Docker and no local Postgres install. The Next.js app runs directly on your machine with Node.
 
-### `compose.yaml`
+### One project, separate branches
 
-```yaml
-services:
-  db:
-    image: postgres:17-alpine
-    environment:
-      POSTGRES_USER: store
-      POSTGRES_PASSWORD: store   # local only
-      POSTGRES_DB: store
-    ports: ["5432:5432"]
-    volumes: [pgdata:/var/lib/postgresql/data]
-    healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U store -d store"]
-      interval: 5s
-      retries: 10
+| Neon branch | Used by | Env var location |
+|---|---|---|
+| `main` | Production (Vercel) | Vercel project env vars |
+| `dev` | Local development | Local `.env` (never committed) |
 
-volumes:
-  pgdata:
-```
+Keeping the branches separate means local migrations, seeding and experiments never touch production data. Create `dev` as a branch of `main` in the Neon console. You can reset it from `main` at any time.
 
 ### Connection string (local `.env`)
 
 ```
-DATABASE_URL=postgres://store:store@localhost:5432/store
+DATABASE_URL=postgresql://<user>:<password>@<host>-pooler.<region>.aws.neon.tech/<db>?sslmode=require
 ```
 
-On Vercel, set `DATABASE_URL` to the Neon / Supabase connection string. Use a Drizzle driver that speaks standard Postgres (`pg` or `postgres`), so the same code works with both.
+- Commit a `.env.example` with the variable name and no secrets.
+- Use the **pooled** connection string for the app. Use the **direct** (non-pooled) one for migrations (`drizzle-kit`).
+- Use a Neon-compatible Drizzle driver: `drizzle-orm/neon-http` for one-shot queries, or `drizzle-orm/neon-serverless` (WebSocket) where a transaction is needed, such as decrementing inventory in the Stripe webhook.
 
-### Commands
+### Trade-offs of using Neon locally
+- Local development needs an internet connection.
+- The first query after the database has been idle can take a second or so while compute wakes up. This is worth remembering when reading Lighthouse or timing numbers from `localhost`.
+- The free tier has compute-hour limits, so keep the `dev` branch's autosuspend enabled.
 
-```powershell
-docker compose up -d      # start Postgres
-docker compose ps         # check it is healthy
-docker compose down       # stop (add -v to wipe the data)
-```
+### Optional later
+The Neon Vercel integration can create a database branch per preview deployment, which suits the Playwright job against preview deploys (T51).
 
 ---
 
@@ -103,7 +93,7 @@ proxy.ts                      # geo detection
 tests/
   unit/
   e2e/
-compose.yaml                  # local Postgres
+.env.example                  # variable names only, no secrets
 ```
 
 ---
@@ -121,10 +111,10 @@ Each target is sized for roughly 1–3 hours. Tick them off as you go.
 - [ ] T4. Create GitHub repo, push, connect to Vercel, confirm first deploy
 
 **Day 2: Database**
-- [ ] T5. Run Postgres locally with Docker Compose; create a Neon/Supabase DB for production; add env vars locally + on Vercel
+- [ ] T5. Create a Neon project with `main` (production) and `dev` (local) branches; add `DATABASE_URL` to local `.env` (dev) and on Vercel (main); commit `.env.example`
 - [ ] T6. Install Drizzle, define schema: `products`, `categories`, `inventory`
-- [ ] T7. Run first migration (local, then production DB)
-- [ ] T8. Write seed script with 30–50 products (name, price in INR, images, category, stock), seed both DBs
+- [ ] T7. Run first migration on the `dev` branch, then on `main` (production)
+- [ ] T8. Write seed script with 30–50 products (name, price in INR, images, category, stock), seed both branches
 
 **Day 3: Layout & Home**
 - [ ] T9. Build root layout: header, footer, nav, `next/font` setup
