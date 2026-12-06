@@ -112,9 +112,9 @@ Each target is sized for roughly 1–3 hours. Tick them off as you go.
 
 **Day 2: Database**
 - [ ] T5. Create a Neon project with `main` (production) and `dev` (local) branches; add `DATABASE_URL` to local `.env` (dev) and on Vercel (main); commit `.env.example`
-- [ ] T6. Install Drizzle, define schema: `products`, `categories`, `inventory`
-- [ ] T7. Run first migration on the `dev` branch, then on `main` (production)
-- [ ] T8. Write seed script with 30–50 products (name, price in INR, images, category, stock), seed both branches
+- [x] T6. Install Drizzle, define schema: `products`, `categories`, `inventory`
+- [x] T7. Run first migration on the `dev` branch, then on `main` (production)
+- [x] T8. Write seed script with 30–50 products (name, price in INR, images, category, stock), seed both branches
 
 **Day 3: Layout & Home**
 - [ ] T9. Build root layout: header, footer, nav, `next/font` setup
@@ -229,7 +229,7 @@ Answer these in the README — they double as interview talking points:
 
 | Week | Targets | Done |
 |---|---|---|
-| Week 1 — Foundation & Catalog | T1–T22 | 4 / 22 |
+| Week 1 — Foundation & Catalog | T1–T22 | 7 / 22 |
 | Week 2 — Interactivity & Commerce | T23–T42 | 0 / 20 |
 | Week 3 — Quality & Polish | T43–T64 | 0 / 22 |
-| **Total** | | **4 / 64** |
+| **Total** | | **7 / 64** |
